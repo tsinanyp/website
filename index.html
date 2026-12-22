@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field Notes — A Modern Journal</title>
+  <style>
+    :root {
+      --ink: #19211d;
+      --paper: #f4f1e8;
+      --accent: #d84c32;
+      --line: #cbc6b9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 4vw;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .brand strong {
+      font-size: 25px;
+      letter-spacing: -1px;
+    }
+
+    .brand span {
+      font: 11px/1 Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    nav { display: flex; gap: 28px; }
+
+    nav a {
+      font: 12px Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      min-height: 530px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-image {
+      min-height: 530px;
+      background:
+        linear-gradient(135deg, rgba(20,35,28,.05), rgba(20,35,28,.28)),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85") center/cover;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 42px 4vw 36px;
+    }
+
+    .kicker {
+      font: 11px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 20px 0;
+      font-size: clamp(48px, 6.2vw, 92px);
+      line-height: .91;
+      letter-spacing: -5px;
+      font-weight: normal;
+    }
+
+    .hero-copy p {
+      max-width: 470px;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 18px;
+      font: bold 12px Arial, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .read-link::after {
+      content: "→";
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      transition: .2s;
+    }
+
+    .read-link:hover::after { background: var(--ink); color: var(--paper); }
+
+    main { padding: 70px 4vw 90px; }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 38px;
+      font-weight: normal;
+      letter-spacing: -2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+    }
+
+    article { padding: 24px 28px 32px 0; }
+    article + article { border-left: 1px solid var(--line); padding-left: 28px; }
+
+    .image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 22px;
+      background-position: center;
+      background-size: cover;
+      filter: saturate(.82);
+      transition: filter .25s, transform .25s;
+    }
+
+    article:hover .image { filter: saturate(1); }
+
+    .image.one { background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85"); }
+    .image.two { background-image: url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85"); }
+    .image.three { background-image: url("https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=85"); }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    article h3 {
+      margin: 0 0 12px;
+      max-width: 430px;
+      font-size: 31px;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+    }
+
+    article p {
+      max-width: 410px;
+      color: #59615d;
+      line-height: 1.55;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 28px 4vw;
+      color: var(--paper);
+      background: var(--ink);
+      font: 11px Arial, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 800px) {
+      nav { gap: 14px; }
+      nav a:nth-child(2) { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-image { min-height: 360px; }
+      .hero-copy { min-height: 430px; }
+      h1 { letter-spacing: -3px; }
+      .grid { grid-template-columns: 1fr; }
+      article + article { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+      article { padding-right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#"><strong>Field Notes</strong><span>Journal of place</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#stories">Stories</a>
+      <a href="#">Places</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-image" role="img" aria-label="A quiet lake surrounded by mountains"></div>
+    <div class="hero-copy">
+      <div class="kicker">Issue No. 18 · The North</div>
+      <div>
+        <h1>The long way home</h1>
+        <p>Tracing the roads, rituals, and quiet revelations found beyond the edge of the map.</p>
+        <a class="read-link" href="#stories">Read the story</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="stories">
+    <div class="section-heading">
+      <h2>Latest stories</h2>
+      <a class="kicker" href="#">View all →</a>
+    </div>
+
+    <div class="grid">
+      <article>
+        <a href="#">
+          <div class="image one" role="img" aria-label="Cabin in a mountain landscape"></div>
+          <div class="meta"><span>Field Guide</span><span>6 min</span></div>
+          <h3>A cabin that time forgot</h3>
+          <p>Inside the small homes where solitude, craft, and winter have become a way of life.</p>
+        </a>
+      </article>
+
+      <article>
+        <a href="#">
+          <div class="image two" role="img" aria-label="Golden landscape at sunrise"></div>
+          <div class="meta"><span>Dispatch</span><span>4 min</span></div>
+          <h3>Morning breaks differently here</h3>
+          <p>What an eastern horizon can teach us about attention and beginning again.</p>
+        </a>
+      </article>
+
+      <article>
+        <a href="#">
+          <div class="image three" role="img" aria-label="Lush green leaves"></div>
+          <div class="meta"><span>Essay</span><span>8 min</span></div>
+          <h3>The language of green</h3>
+          <p>Walking slowly through an old forest and learning to read every shade.</p>
+        </a>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2025 Field Notes</span>
+    <span>Stories from elsewhere</span>
+  </footer>
+</body>
+</html>
